@@ -1,12 +1,36 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import MovieSection from "@/components/MovieSection";
+import Footer from "@/components/Footer";
+import { nowShowingMovies, upcomingMovies, trendingMovies } from "@/data/movies";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <HeroSection />
+      
+      <main>
+        <MovieSection 
+          title="Recommended Movies" 
+          subtitle="Movies curated for you"
+          movies={nowShowingMovies} 
+        />
+        
+        <MovieSection 
+          title="Trending Now" 
+          subtitle="Top picks from around the world"
+          movies={trendingMovies} 
+        />
+        
+        <MovieSection 
+          title="Coming Soon" 
+          subtitle="Exciting releases to look forward to"
+          movies={upcomingMovies} 
+        />
+      </main>
+
+      <Footer />
     </div>
   );
 };
